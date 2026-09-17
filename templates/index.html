@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TripMind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="brand-mark">T</div>
+          <div>
+            <p class="eyebrow">AI Travel Planner</p>
+            <h1>TripMind</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="loadSampleBtn">
+            Use sample trip
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="planner-panel card">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow accent">Plan smarter</p>
+              <h2>Design your next escape</h2>
+            </div>
+          </div>
+
+          <form id="tripForm" class="trip-form">
+            <div class="field-grid">
+              <label>
+                <span>Origin</span>
+                <input id="origin" name="origin" type="text" value="Dhaka" />
+              </label>
+
+              <label>
+                <span>Destination</span>
+                <input
+                  id="destination"
+                  name="destination"
+                  type="text"
+                  placeholder="Japan"
+                  required
+                />
+              </label>
+
+              <label>
+                <span>Travel dates</span>
+                <input
+                  id="travel_dates"
+                  name="travel_dates"
+                  type="text"
+                  placeholder="May 10 - May 18"
+                />
+              </label>
+
+              <label>
+                <span>Duration (days)</span>
+                <input
+                  id="duration_days"
+                  name="duration_days"
+                  type="number"
+                  min="2"
+                  max="14"
+                  value="5"
+                />
+              </label>
+
+              <label>
+                <span>Travelers</span>
+                <input
+                  id="travelers"
+                  name="travelers"
+                  type="number"
+                  min="1"
+                  max="12"
+                  value="2"
+                />
+              </label>
+
+              <label>
+                <span>Budget</span>
+                <select id="budget" name="budget">
+                  <option value="budget">Budget</option>
+                  <option value="mid-range" selected>Mid-range</option>
+                  <option value="luxury">Luxury</option>
+                </select>
+              </label>
+
+              <label class="full-span">
+                <span>Interests</span>
+                <input
+                  id="interests"
+                  name="interests"
+                  type="text"
+                  value="culture, food, nature"
+                />
+              </label>
+
+              <label class="full-span">
+                <span>Trip style</span>
+                <select id="style" name="style">
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="adventurous">Adventurous</option>
+                  <option value="relaxed">Relaxed</option>
+                  <option value="food-focused">Food-focused</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="actions-row">
+              <button type="submit" class="primary-button">
+                Generate trip plan
+              </button>
+              <button type="button" class="secondary-button" id="resetBtn">
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results-panel card">
+          <div class="panel-header results-header">
+            <div>
+              <p class="eyebrow accent">Trip overview</p>
+              <h2 id="planTitle">Your travel plan</h2>
+            </div>
+          </div>
+
+          <div id="statusBadge" class="status-badge">Ready</div>
+
+          <div class="agent-progress card-soft">
+            <div class="agent-header-row">
+              <div>
+                <p class="eyebrow accent">Trip agent</p>
+                <h3>Planning status</h3>
+              </div>
+              <span id="researchProgressLabel" class="progress-tag">0 / 5</span>
+            </div>
+            <div class="progress-bar">
+              <span id="researchProgressBar"></span>
+            </div>
+            <p id="agentStateText" class="agent-state-text">
+              Waiting for your next trip request.
+            </p>
+          </div>
+
+          <div class="summary-box">
+            <h3>Plan summary</h3>
+            <p id="planSummary">
+              Start with a destination and let TripMind map out a balanced,
+              memorable route with practical travel ideas.
+            </p>
+          </div>
+
+          <div class="stats-grid" id="statsGrid">
+            <div class="mini-stat">
+              <span class="label">Route</span>
+              <strong id="routeStat">—</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Duration</span>
+              <strong id="durationStat">—</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Travelers</span>
+              <strong id="travelersStat">—</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Budget</span>
+              <strong id="budgetStat">—</strong>
+            </div>
+          </div>
+
+          <div class="chips" id="highlightList"></div>
+
+          <div class="section-block">
+            <h3>Suggested itinerary</h3>
+            <div id="itineraryList" class="itinerary-list"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>Real places worth visiting</h3>
+            <div id="realSpotsList" class="real-spots-list"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>Recommended stays</h3>
+            <div id="hotelList" class="hotel-list"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>Smart route</h3>
+            <p id="smartRouteText" class="muted-text">
+              Your best route logic will appear here.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h3>Trip tips</h3>
+            <ul id="tripTipsList" class="tips-list"></ul>
+          </div>
+
+          <div class="section-block">
+            <h3>Flight snapshot</h3>
+            <pre id="flightSnapshot" class="code-block">
+No flights fetched yet.</pre
+            >
+          </div>
+
+          <div class="section-block">
+            <h3>Research notes</h3>
+            <p id="researchNotes" class="muted-text">
+              Your trip insights will appear here.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="saved-panel card">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow accent">Saved trips</p>
+            <h2>Recent plans</h2>
+          </div>
+        </div>
+        <div id="savedTripsList" class="saved-trips-list"></div>
+      </aside>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
